@@ -1,0 +1,37 @@
+﻿body {
+}
+#header {
+    background-color: black;
+    height: 100px;
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+    display: grid;
+    place-items: center;
+}
+th{
+    background-color:darkblue;
+    color:white;
+    font-size: 20px;
+
+}
+table {
+    margin: 0 auto;
+    width: 50%;
+    padding: 10PX 10PX 10PX 10PX;
+    border: 1px solid silver;
+}
+#footer {
+    background-color: black;
+    height: 100px;
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    display: grid;
+    place-items: center;
+}
+#content {
+    min-height: 500px;
+    
+}

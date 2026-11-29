@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Crud Productos - Arreglos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 6px 12px;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        input{
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Gestion de Productos(Crud utilizando arreglos(array))</h2>
+    <form id="formulario">
+        <input type="hidden" id="id-producto" />
+        <label>Nomber: <input type="text" id="nombre" placeholder="Ingrese nombre" required /></label>
+        <label>Precio: <input type="number" id="precio" step="0.01" placeholder="Ej. 5.01" required /></label>
+        <label>Stock: <input type="number" id="stock" placeholder="Ej. 7" required /></label>
+        <button type="submit" id="btn-guardar">Agregar Producto</button>
+        <button type="button" id="btn-cancelar" onclick="LimpiarFormulario()" >Cancelar</button>
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>NOMBRE</th>
+                <th>PRECIO</th>
+                <th>STOCK</th>
+                <th>ACCIONES</th>
+            </tr>
+        </thead>
+        <tbody id="tabla-cuerpo"></tbody>
+</table>
+
+    <script>
+        let producto = [
+            { id: 1, nombre: "Chitos", precio: 0.50, stock: 100 },
+            { id: 2, nombre: "Guanchaca", precio: 1.00, stock: 500 },
+            { id: 3, nombre: "Coca Cola", precio: 0.50, stock: 34 },
+            { id: 4, nombre: "Chicles", precio: 0.05, stock: 1000 },
+        ];
+
+        const formulario = document.getElementById("formulario");
+        const inputId = document.getElementById("id-producto");
+        const inputNombre = document.getElementById("nombre");
+        const inputPrecio = document.getElementById("precio");
+        const inputStock = document.getElementById("stock");
+        const tablacuerpo = document.getElementById("tabla-cuerpo");
+        const btnGuardar = document.getElementById("btn-guardar");
+
+        function renderizarTabla() {
+            tablacuerpo.innerHTML = "";
+            producto.forEach((prod) => {
+                const fila = document.createElement("tr");
+                fila.innerHTML = `
+                                                        <td>${prod.id}</td>
+                                                        <td>${prod.nombre}</td>
+                                                        <td>${prod.precio.toFixed(2)}</td>
+                                                        <td>${prod.stock}</td>
+                                                        <td>
+                                                            <button onclick="editarProducto(${prod.id})">Editar</button>
+                                                            <button onclick="eliminarProducto(${prod.id})">Eliminar</button>
+                                                        </td>
+                                                    `;
+                tablacuerpo.appendChild(fila);
+            });
+        }
+        formulario.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const id = inputId.value;
+            const nombre = inputNombre.value.trim();
+            const precio = parseFloat(inputPrecio.value);
+            const stock = parseInt(inputStock.value);
+            if (id === "") {
+                //Registrar nuevo producto
+                const nuevoProducto = {
+                    id: producto.length > 0 ? producto[producto.length - 1].id + 1 : 1,
+                    nombre: nombre,
+                    precio: precio,
+                    stock: stock,
+                };
+                producto.push(nuevoProducto);
+            } else {
+                const prod = producto.find((p) => p.id === parseInt(id));
+                if (prod) {
+                    prod.nombre = nombre;
+                    prod.precio = precio;
+                    prod.stock = stock;
+                }
+            }
+            renderizarTabla();
+        });
+
+        function editarProducto(id) {
+            console.log("Editar producto")
+            const prod = producto.find((p) => p.id === id);
+            if (prod) {
+                inputId.value = prod.id
+                inputNombre.value = prod.nombre
+                inputPrecio.value = prod.precio
+                inputStock.value = prod.stock
+                btnGuardar.textContent = "Actualizar";
+            }
+        }
+
+        renderizarTabla();
+    </script>
+</body>
+</html>

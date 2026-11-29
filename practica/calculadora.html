@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <link href="StyleSheet1.css?id=1" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <div id="header"> Bienvenidos a la calculadora 4.0</div>
+
+    <div class="campo">
+        <label for="txtnum1">Número 1: </label>
+        <input type="number" id="txtnum1" title="Ingrese un numero" placeholder="Ej. 10" step="any">
+    </div>
+    <div class="campo">
+        <label for="txtnum2">Número 2: </label>
+        <input type="number" id="txtnum2" title="Ingrese un numero" placeholder="Ej. 10" step="any">
+    </div>
+    <div>
+
+
+        <label operacion>
+
+            <select id="operacion">
+
+                <option value="suma">Sumar</option>
+                <option value="resta">Restar</option>
+                <option value="multiplicacion">Multiplicar</option>
+                <option value="division">Dividir</option>
+                <option value="Primo">Verificar si es primo</option>
+                <option value="factorial">factorial</option>
+                <option value="fibonacci">Fibonacci</option>
+                <option value="Maximodiv">Maximo como un divisor</option>
+                <option value="Raiz">Raiz cuadrada</option>
+            </select>
+
+        </label>
+
+        <button type="button" onclick="operacionJs()">calcular</button>
+
+    </div>
+    <h3 id="lblresultado">Resultado: - </h3>
+
+    <script>
+        function Cuadrada(n1, tl) {
+            let estimacion = n1 / 2;
+            let diferencia;
+            do {
+                let nueva_estimacion = 0.5 * (estimacion + n1 / estimacion);
+                diferencia = Math.abs(estimacion - nueva_estimacion);
+                estimacion = nueva_estimacion;
+
+            } while (diferencia > tl);
+            return ("El resultado es" + estimacion);
+        }
+
+        function MCD(n1,n2) { 
+            while (n2 !== 0) {
+                let temporal = n2;
+                n2 = n1 % n2;
+                n1 = temporal;
+            }
+            return ("El maximo como un divisor es" + n1);
+        }
+
+        function FNfibonacci(n1) {
+            let a = 0, b = 1, temp;
+            let serie = "";
+            if (n1 === 0) {
+                return ("resultado de la serie es 0")
+            }
+
+            for (let i = 1; i <= n1; i++) {
+                serie += b + " , ";
+                temp = a + b;
+                a = b;
+                b = temp;
+            }
+            return ("el resultado de la serie es 0 , " + serie);
+
+        }
+
+        function operacionJs() {
+
+            console.log('calculando....');
+
+            const txtnum1 = document.getElementById('txtnum1');
+            const txtnum2 = document.getElementById('txtnum2');
+            const selectOperacion = document.getElementById('operacion');
+            const lblresultado = document.getElementById('lblresultado');
+
+            const n1 = parseFloat(txtnum1.value);
+            const n2 = parseFloat(txtnum2.value);
+            const tipoOperacion = selectOperacion.value;
+            console.log('variables asignadas');
+
+
+            if ((isNaN(n1) || isNaN(n2)) && tipoOperacion !== 'Primo' && tipoOperacion !== 'factorial' && tipoOperacion !== 'fibonacci') {
+                lblresultado.innerText = "Error, verifique que sean numeros";
+                lblresultado.style.color = "red";
+                return;
+
+            }
+            else if (isNaN(n1)) {
+                lblresultado.innerText = "Error, verifique que sea numero";
+                lblresultado.style.color = "red";
+                return;
+            }
+            console.log('variables correctas');
+            let resultado = 0;
+
+
+
+            switch (tipoOperacion) {
+                case "suma":
+                    resultado = n1 + n2;
+                    console.log(resultado);
+                    break;
+                case "resta":
+                    resultado = n1 - n2;
+                    break;
+                case "multiplicacion":
+                    resultado = n1 * n2;
+                    break;
+                case "division":
+                    if (n2 === 0) {
+                        lblresultado.innerText = "Error, no se puede dividir entre cero";
+                        lblresultado.style.color = "red";
+                        return;
+                    }
+                    resultado = n1 / n2;
+                    break;
+                case "Primo":
+                    if (n1 < 2) {
+                        lblresultado.innerText = `${n1} no es primo`;
+                        lblresultado.style.color = "red";
+                        return;
+                    }
+                    let esPrimo = true;
+                    for (let i = 2; i <= (n1 - 1); i++) {
+                        if (n1 % i === 0) {
+                            esPrimo = false;
+                            break;
+                        }
+                    }
+                    if (esPrimo) {
+                        lblresultado.innerText = `${n1} es primo`;
+                        lblresultado.style.color = "green";
+                    } else {
+                        lblresultado.innerText = `${n1} no es primo`;
+                        lblresultado.style.color = "red";
+                    }
+                    return;
+
+                case "factorial":
+                    let factorial = 1;
+                    for (let i = 1; i <= n1; i++) {
+                        factorial = factorial * i;
+                    }
+
+                    lblresultado.innerText = `el factorial de ${n1} es: ${factorial}`;
+                    lblresultado.style.color = "green";
+                    return;
+
+                case "fibonacci": console.log("calculando fibonacci");
+                    lblresultado.innerText = FNfibonacci(n1);
+                    return;
+
+                case "Maximodiv": console.log("Calculando MCD");
+                    lblresultado.innerText = MCD(n1, n2);
+                    return;
+
+                case "Raiz": console.log("Calculando raiz");
+                    if (n1 < 0) {
+                        return ("Error: no se puede calcular la raíz cuadrada de un número negativo.");
+                    }
+
+                    if (n1 === 0) {
+                        return ("La raíz cuadrada es: 0");
+                    }
+
+                    if (n2 > 0 && n2 == 1) {
+                        return (" tolerencia debe ser mayor que 0 y menor que 1");
+                    }
+
+                    lblresultado.innerText = Cuadrada(n1,n2); 
+                    return;
+            }
+
+            lblresultado.innerText = `Resultado: ${resultado} - gracias, regrese pronto`;
+            lblresultado.style.color = "green";
+        }
+    </script>
+    <div id="footer">
+        <p>&copy; 2023 Calculadora 4.0. Todos los derechos reservados.</p>
+    </div>
+</body>
+</html>
